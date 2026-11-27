@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Payroll Bank Advice',
-    'version': '18.0.1.0.0',
+    'name': 'ACME Payroll Bank Advice',
+    'version': '19.0.1.0.0',
     'category': 'Human Resources/Payroll',
-    'summary': 'Generate Professional Bank Advice Letters for Payroll',
-    'author': 'top tech',
+    'summary': 'Generate Professional Bank Advice Letters for ACME Payroll',
+    'author': 'ACME / Top Technologies',
     'license': 'LGPL-3',
     'depends': [
         'hr_payroll',
         'hr',
         'account',
-        'hr_work_entry_contract_enterprise',
+        'hr_work_entry_enterprise',
     ],
     'data': [
         'security/security.xml',
