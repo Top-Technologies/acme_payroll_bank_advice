@@ -124,10 +124,10 @@ class PayrollBankAdviceFooterConfig(models.Model):
         default=True,
     )
 
-    _sql_constraints = [
-        ('uniq_classification_company', 'unique(classification, company_id)',
-         'A footer configuration already exists for this Employee Classification in this company!'),
-    ]
+    _check_uniq_classification_company = models.Constraint(
+        'unique(classification, company_id)',
+        'A footer configuration already exists for this Employee Classification in this company!'
+    )
 
     # -------------------------------------------------------------------------
     # Helper APIs

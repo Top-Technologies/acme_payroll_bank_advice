@@ -7,7 +7,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
-from odoo.tools.misc import xlsxwriter
+import xlsxwriter
 
 from . import ethiopian_date_utils as eth_utils
 
@@ -573,7 +573,7 @@ class PayrollReportWizard(models.TransientModel):
         elif self.report_category == 'deduction':
             data['ded_data'] = self._get_deduction_data(slips)
 
-        report = self.env.ref('payroll_bank_advice.action_report_monthly_payroll_statement', raise_if_not_found=False)
+        report = self.env.ref('acme_payroll_bank_advice.action_report_monthly_payroll_statement', raise_if_not_found=False)
         if not report:
             report = self.env.ref('attendance_ot_portal_approval.action_report_monthly_payroll_statement', raise_if_not_found=False)
         if not report:
@@ -926,7 +926,7 @@ class PayrollReportWizard(models.TransientModel):
             return self._action_generate_category_pdf(slips)
 
         # Otherwise Master PDF summary
-        report = self.env.ref('payroll_bank_advice.action_report_salary_rule_summary')
+        report = self.env.ref('acme_payroll_bank_advice.action_report_salary_rule_summary')
         return report.report_action(slips)
 
     def action_generate_xlsx(self):

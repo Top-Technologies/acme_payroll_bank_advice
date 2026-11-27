@@ -1,59 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Payslip Batches Form: Print Bank Advice -->
-    <record id="hr_payslip_run_view_form_inherit_bank_advice" model="ir.ui.view">
-        <field name="name">hr.payslip.run.form.inherit.bank.advice</field>
+
+
+    <!-- Payslip Batches Kanban: Print Bank Advice in card menu -->
+    <record id="hr_payslip_run_view_kanban_inherit_bank_advice" model="ir.ui.view">
+        <field name="name">hr.payslip.run.kanban.inherit.bank.advice</field>
         <field name="model">hr.payslip.run</field>
-        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_view_kanban"/>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
+            <xpath expr="//t[@t-name='menu']" position="inside">
                 <button
                     string="Print Bank Advice"
                     name="action_print_bank_advice"
                     type="object"
-                    class="btn-secondary"
+                    class="btn btn-secondary"
                     icon="fa-university"
-                    invisible="payslip_count == 0"
                     groups="hr_payroll.group_hr_payroll_user"
                 />
                 <button
-                    string="Payroll Report (Excel)"
+                    string="Payroll Report"
                     name="action_open_payroll_report"
                     type="object"
-                    class="btn-secondary"
+                    class="btn btn-secondary"
                     icon="fa-file-excel-o"
-                    invisible="payslip_count == 0"
                     groups="hr_payroll.group_hr_payroll_user"
                 />
-            </xpath>
-        </field>
-    </record>
-
-    <!-- Payslip Batches List: Print Bank Advice in header -->
-    <record id="hr_payslip_run_view_tree_inherit_bank_advice" model="ir.ui.view">
-        <field name="name">hr.payslip.run.list.inherit.bank.advice</field>
-        <field name="model">hr.payslip.run</field>
-        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_tree"/>
-        <field name="arch" type="xml">
-            <xpath expr="//list" position="inside">
-                <header>
-                    <button
-                        string="Print Bank Advice"
-                        name="action_print_bank_advice"
-                        type="object"
-                        class="btn-primary"
-                        icon="fa-university"
-                        groups="hr_payroll.group_hr_payroll_user"
-                    />
-                    <button
-                        string="Payroll Report"
-                        name="action_open_payroll_report"
-                        type="object"
-                        class="btn-secondary"
-                        icon="fa-file-excel-o"
-                        groups="hr_payroll.group_hr_payroll_user"
-                    />
-                </header>
             </xpath>
         </field>
     </record>

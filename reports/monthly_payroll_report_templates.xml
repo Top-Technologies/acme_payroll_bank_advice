@@ -62,7 +62,7 @@
                     <!-- 1. OVERTIME REPORT SECTION -->
                     <t t-if="(report_type == 'overtime' and ot_data) or (report_type == 'all' and ot_data)">
                         <div class="report-title">
-                            <span t-esc="report_title"/>
+                            <span t-out="report_title"/>
                         </div>
 
                         <table class="report-grid">
@@ -91,33 +91,33 @@
                             <tbody>
                                 <t t-foreach="ot_data['rows']" t-as="row">
                                     <tr>
-                                        <td class="text-center"><span t-esc="row['no']"/></td>
-                                        <td class="text-left"><span t-esc="row['name']"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['salary'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:.2f}'.format(row['norm_h'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['norm_amt'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:.2f}'.format(row['night_h'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['night_amt'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:.2f}'.format(row['wk_h'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['wk_amt'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:.2f}'.format(row['hol_h'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['hol_amt'])"/></td>
-                                        <td class="text-right font-weight-bold"><span t-esc="'{:,.2f}'.format(row['total'])"/></td>
+                                        <td class="text-center"><span t-out="row['no']"/></td>
+                                        <td class="text-left"><span t-out="row['name']"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['salary'])"/></td>
+                                        <td class="text-right"><span t-out="'{:.2f}'.format(row['norm_h'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['norm_amt'])"/></td>
+                                        <td class="text-right"><span t-out="'{:.2f}'.format(row['night_h'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['night_amt'])"/></td>
+                                        <td class="text-right"><span t-out="'{:.2f}'.format(row['wk_h'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['wk_amt'])"/></td>
+                                        <td class="text-right"><span t-out="'{:.2f}'.format(row['hol_h'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['hol_amt'])"/></td>
+                                        <td class="text-right font-weight-bold"><span t-out="'{:,.2f}'.format(row['total'])"/></td>
                                     </tr>
                                 </t>
                                 <!-- Total Row -->
                                 <tr style="font-weight: bold; background-color: #f7f7f7;">
                                     <td colspan="2" class="text-right">Total</td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_salary'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:.2f}'.format(ot_data['totals']['tot_norm_h'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_norm_amt'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:.2f}'.format(ot_data['totals']['tot_night_h'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_night_amt'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:.2f}'.format(ot_data['totals']['tot_wk_h'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_wk_amt'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:.2f}'.format(ot_data['totals']['tot_hol_h'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_hol_amt'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(ot_data['totals']['tot_grand'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_salary'])"/></td>
+                                    <td class="text-right"><span t-out="'{:.2f}'.format(ot_data['totals']['tot_norm_h'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_norm_amt'])"/></td>
+                                    <td class="text-right"><span t-out="'{:.2f}'.format(ot_data['totals']['tot_night_h'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_night_amt'])"/></td>
+                                    <td class="text-right"><span t-out="'{:.2f}'.format(ot_data['totals']['tot_wk_h'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_wk_amt'])"/></td>
+                                    <td class="text-right"><span t-out="'{:.2f}'.format(ot_data['totals']['tot_hol_h'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_hol_amt'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(ot_data['totals']['tot_grand'])"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -126,19 +126,19 @@
                         <div class="signatures-block">
                             <div class="sign-item">
                                 Prepared BY:
-                                <span class="sign-line"><t t-esc="prepared_by or ''"/></span>
+                                <span class="sign-line"><t t-out="prepared_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Checked BY:
-                                <span class="sign-line"><t t-esc="checked_by or ''"/></span>
+                                <span class="sign-line"><t t-out="checked_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Verified BY:
-                                <span class="sign-line"><t t-esc="verified_by or ''"/></span>
+                                <span class="sign-line"><t t-out="verified_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Approved By:
-                                <span class="sign-line"><t t-esc="approved_by or ''"/></span>
+                                <span class="sign-line"><t t-out="approved_by or ''"/></span>
                             </div>
                         </div>
                     </t>
@@ -151,7 +151,7 @@
                     <!-- 2. ALLOWANCE REPORT SECTION -->
                     <t t-if="report_type in ('allowance', 'all') and alw_data">
                         <div class="report-title">
-                            <span t-esc="report_title"/>
+                            <span t-out="report_title"/>
                         </div>
 
                         <table class="report-grid">
@@ -164,32 +164,32 @@
                                 </tr>
                                 <tr>
                                     <t t-foreach="alw_data['columns']" t-as="col">
-                                        <th style="min-width: 80px;"><span t-esc="col['title']"/></th>
+                                        <th style="min-width: 80px;"><span t-out="col['title']"/></th>
                                     </t>
                                 </tr>
                             </thead>
                             <tbody>
                                 <t t-foreach="alw_data['rows']" t-as="row">
                                     <tr>
-                                        <td class="text-center"><span t-esc="row['no']"/></td>
-                                        <td class="text-left"><span t-esc="row['name']"/></td>
+                                        <td class="text-center"><span t-out="row['no']"/></td>
+                                        <td class="text-left"><span t-out="row['name']"/></td>
                                         <t t-foreach="alw_data['columns']" t-as="col">
                                             <td class="text-right">
                                                 <t t-if="row['values'][col['key']] &gt; 0">
-                                                    <span t-esc="'{:,.2f}'.format(row['values'][col['key']])"/>
+                                                    <span t-out="'{:,.2f}'.format(row['values'][col['key']])"/>
                                                 </t>
                                             </td>
                                         </t>
-                                        <td class="text-right font-weight-bold"><span t-esc="'{:,.2f}'.format(row['total'])"/></td>
+                                        <td class="text-right font-weight-bold"><span t-out="'{:,.2f}'.format(row['total'])"/></td>
                                     </tr>
                                 </t>
                                 <!-- Total Row -->
                                 <tr style="font-weight: bold; background-color: #f7f7f7;">
                                     <td colspan="2" class="text-right">Total</td>
                                     <t t-foreach="alw_data['columns']" t-as="col">
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(alw_data['col_totals'][col['key']])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(alw_data['col_totals'][col['key']])"/></td>
                                     </t>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(alw_data['grand_total'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(alw_data['grand_total'])"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -198,19 +198,19 @@
                         <div class="signatures-block">
                             <div class="sign-item">
                                 Prepared BY:
-                                <span class="sign-line"><t t-esc="prepared_by or ''"/></span>
+                                <span class="sign-line"><t t-out="prepared_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Checked BY:
-                                <span class="sign-line"><t t-esc="checked_by or ''"/></span>
+                                <span class="sign-line"><t t-out="checked_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Verified BY:
-                                <span class="sign-line"><t t-esc="verified_by or ''"/></span>
+                                <span class="sign-line"><t t-out="verified_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Approved By:
-                                <span class="sign-line"><t t-esc="approved_by or ''"/></span>
+                                <span class="sign-line"><t t-out="approved_by or ''"/></span>
                             </div>
                         </div>
                     </t>
@@ -223,7 +223,7 @@
                     <!-- 3. ABSENT LIST REPORT SECTION -->
                     <t t-if="(report_type in ('absent', 'all') and abs_data) or (report_type == 'overtime' and attendance_report_type in ('absent', 'both') and abs_data)">
                         <div class="report-title">
-                            <span t-esc="report_title if report_type == 'absent' else 'Absent list for the Month'"/>
+                            <span t-out="report_title if report_type == 'absent' else 'Absent list for the Month'"/>
                         </div>
 
                         <table class="report-grid">
@@ -239,19 +239,19 @@
                             <tbody>
                                 <t t-foreach="abs_data['rows']" t-as="row">
                                     <tr>
-                                        <td class="text-center"><span t-esc="row['no']"/></td>
-                                        <td class="text-left"><span t-esc="row['name']"/></td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(row['salary'])"/></td>
-                                        <td class="text-right"><span t-esc="'{:.1f}'.format(row['absent_days'])"/></td>
-                                        <td class="text-right font-weight-bold"><span t-esc="'{:,.2f}'.format(row['absent_deduction'])"/></td>
+                                        <td class="text-center"><span t-out="row['no']"/></td>
+                                        <td class="text-left"><span t-out="row['name']"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(row['salary'])"/></td>
+                                        <td class="text-right"><span t-out="'{:.1f}'.format(row['absent_days'])"/></td>
+                                        <td class="text-right font-weight-bold"><span t-out="'{:,.2f}'.format(row['absent_deduction'])"/></td>
                                     </tr>
                                 </t>
                                 <!-- Total Row -->
                                 <tr style="font-weight: bold; background-color: #f7f7f7;">
                                     <td colspan="2" class="text-right">Total</td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(abs_data['totals']['tot_salary'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:.1f}'.format(abs_data['totals']['tot_days'])"/></td>
-                                    <td class="text-right"><span t-esc="'{:,.2f}'.format(abs_data['totals']['tot_deduction'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(abs_data['totals']['tot_salary'])"/></td>
+                                    <td class="text-right"><span t-out="'{:.1f}'.format(abs_data['totals']['tot_days'])"/></td>
+                                    <td class="text-right"><span t-out="'{:,.2f}'.format(abs_data['totals']['tot_deduction'])"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -260,19 +260,19 @@
                         <div class="signatures-block">
                             <div class="sign-item">
                                 Prepared BY:
-                                <span class="sign-line"><t t-esc="prepared_by or ''"/></span>
+                                <span class="sign-line"><t t-out="prepared_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Checked BY:
-                                <span class="sign-line"><t t-esc="checked_by or ''"/></span>
+                                <span class="sign-line"><t t-out="checked_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Verified BY:
-                                <span class="sign-line"><t t-esc="verified_by or ''"/></span>
+                                <span class="sign-line"><t t-out="verified_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Approved By:
-                                <span class="sign-line"><t t-esc="approved_by or ''"/></span>
+                                <span class="sign-line"><t t-out="approved_by or ''"/></span>
                             </div>
                         </div>
                     </t>
@@ -285,7 +285,7 @@
                     <!-- 4. DEDUCTION REPORT SECTION -->
                     <t t-if="report_type in ('deduction', 'all') and ded_data">
                         <div class="report-title">
-                            <span t-esc="report_title"/>
+                            <span t-out="report_title"/>
                         </div>
 
                         <!-- Single Deduction layout -->
@@ -295,21 +295,21 @@
                                     <tr>
                                         <th style="width: 10%; background-color: #C8D6AF;">No</th>
                                         <th style="width: 55%; background-color: #C8D6AF;">Employee</th>
-                                        <th style="width: 35%; background-color: #C8D6AF;"><span t-esc="ded_data['rule_label']"/></th>
+                                        <th style="width: 35%; background-color: #C8D6AF;"><span t-out="ded_data['rule_label']"/></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-foreach="ded_data['rows']" t-as="row">
                                         <tr>
-                                            <td class="text-center"><span t-esc="row['no']"/></td>
-                                            <td class="text-left"><span t-esc="row['name']"/></td>
-                                            <td class="text-right font-weight-bold"><span t-esc="'{:,.2f}'.format(row['amount'])"/></td>
+                                            <td class="text-center"><span t-out="row['no']"/></td>
+                                            <td class="text-left"><span t-out="row['name']"/></td>
+                                            <td class="text-right font-weight-bold"><span t-out="'{:,.2f}'.format(row['amount'])"/></td>
                                         </tr>
                                     </t>
                                     <!-- Total Row -->
                                     <tr style="font-weight: bold; background-color: #f7f7f7;">
                                         <td colspan="2" class="text-right">Total</td>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(ded_data['tot_amt'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(ded_data['tot_amt'])"/></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -327,32 +327,32 @@
                                     </tr>
                                     <tr>
                                         <t t-foreach="ded_data['columns']" t-as="col">
-                                            <th style="min-width: 80px; background-color: #C8D6AF;"><span t-esc="col['title']"/></th>
+                                            <th style="min-width: 80px; background-color: #C8D6AF;"><span t-out="col['title']"/></th>
                                         </t>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-foreach="ded_data['rows']" t-as="row">
                                         <tr>
-                                            <td class="text-center"><span t-esc="row['no']"/></td>
-                                            <td class="text-left"><span t-esc="row['name']"/></td>
+                                            <td class="text-center"><span t-out="row['no']"/></td>
+                                            <td class="text-left"><span t-out="row['name']"/></td>
                                             <t t-foreach="ded_data['columns']" t-as="col">
                                                 <td class="text-right">
                                                     <t t-if="row['values'][col['key']] &gt; 0">
-                                                        <span t-esc="'{:,.2f}'.format(row['values'][col['key']])"/>
+                                                        <span t-out="'{:,.2f}'.format(row['values'][col['key']])"/>
                                                     </t>
                                                 </td>
                                             </t>
-                                            <td class="text-right font-weight-bold"><span t-esc="'{:,.2f}'.format(row['total'])"/></td>
+                                            <td class="text-right font-weight-bold"><span t-out="'{:,.2f}'.format(row['total'])"/></td>
                                         </tr>
                                     </t>
                                     <!-- Total Row -->
                                     <tr style="font-weight: bold; background-color: #f7f7f7;">
                                         <td colspan="2" class="text-right">Total</td>
                                         <t t-foreach="ded_data['columns']" t-as="col">
-                                            <td class="text-right"><span t-esc="'{:,.2f}'.format(ded_data['col_totals'][col['key']])"/></td>
+                                            <td class="text-right"><span t-out="'{:,.2f}'.format(ded_data['col_totals'][col['key']])"/></td>
                                         </t>
-                                        <td class="text-right"><span t-esc="'{:,.2f}'.format(ded_data['grand_total'])"/></td>
+                                        <td class="text-right"><span t-out="'{:,.2f}'.format(ded_data['grand_total'])"/></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -362,19 +362,19 @@
                         <div class="signatures-block">
                             <div class="sign-item">
                                 Prepared BY:
-                                <span class="sign-line"><t t-esc="prepared_by or ''"/></span>
+                                <span class="sign-line"><t t-out="prepared_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Checked BY:
-                                <span class="sign-line"><t t-esc="checked_by or ''"/></span>
+                                <span class="sign-line"><t t-out="checked_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Verified BY:
-                                <span class="sign-line"><t t-esc="verified_by or ''"/></span>
+                                <span class="sign-line"><t t-out="verified_by or ''"/></span>
                             </div>
                             <div class="sign-item">
                                 Approved By:
-                                <span class="sign-line"><t t-esc="approved_by or ''"/></span>
+                                <span class="sign-line"><t t-out="approved_by or ''"/></span>
                             </div>
                         </div>
                     </t>
@@ -384,3 +384,4 @@
         </t>
     </template>
 </odoo>
+

@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="hr.view_employee_form"/>
         <field name="priority">30</field>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='bank_account_id']" position="after">
+            <xpath expr="//field[@name='bank_account_ids']" position="after">
                 <field name="bank_branch" placeholder="e.g. Bole Branch, Ghion Branch"/>
             </xpath>
         </field>
@@ -33,7 +33,7 @@
         <field name="inherit_id" ref="base.view_partner_bank_tree"/>
         <field name="priority">30</field>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='bank_name']" position="after">
+            <xpath expr="//list/field[@name='acc_number']" position="after">
                 <field name="branch" optional="show"/>
             </xpath>
         </field>
