@@ -372,7 +372,7 @@ class HrPayslip(models.Model):
                 employee_rule_data[emp_key] = {
                     'employee_name': emp.name,
                     'employee_ref': emp_ref,
-                    'payslip_number': slip.number or slip.name or '',
+                    'payslip_number': getattr(slip, 'number', False) or slip.name or '',
                     'rules': {},
                 }
 
@@ -648,8 +648,8 @@ class HrPayslip(models.Model):
     def action_print_bank_advice(self):
         """ Opens the interactive Print Bank Advice Wizard """
         has_access = (
-            self.env.user.has_group('payroll_bank_advice.group_payroll_bank_advice_manager') or
-            self.env.user.has_group('payroll_bank_advice.group_payroll_bank_advice_user') or
+            self.env.user.has_group('acme_payroll_bank_advice.group_payroll_bank_advice_manager') or
+            self.env.user.has_group('acme_payroll_bank_advice.group_payroll_bank_advice_user') or
             self.env.user.has_group('hr_payroll.group_hr_payroll_manager') or
             self.env.user.has_group('hr_payroll.group_hr_payroll_user')
         )
@@ -702,7 +702,7 @@ class HrPayslip(models.Model):
         context = dict(self.env.context, bank_advice_wizard_vals=wizard_vals or {})
 
         # Generate Portrait Bank Advice Letter PDF
-        bank_advice_report = self.env.ref('payroll_bank_advice.action_report_payroll_bank_advice')
+        bank_advice_report = self.env.ref('acme_payroll_bank_advice.action_report_payroll_bank_advice')
         bank_advice_pdf, _ = bank_advice_report.with_context(context).sudo()._render_qweb_pdf(
             bank_advice_report, valid_slips.ids
         )
@@ -710,7 +710,7 @@ class HrPayslip(models.Model):
         merged_pdf_bytes = bank_advice_pdf
         include_summary = (wizard_vals or {}).get('include_salary_summary', False)
         if include_summary:
-            summary_report = self.env.ref('payroll_bank_advice.action_report_salary_rule_summary')
+            summary_report = self.env.ref('acme_payroll_bank_advice.action_report_salary_rule_summary')
             summary_pdf, _ = summary_report.with_context(context).sudo()._render_qweb_pdf(
                 summary_report, valid_slips.ids
             )
